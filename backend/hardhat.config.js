@@ -5,8 +5,8 @@ module.exports = {
   solidity: "0.8.28",
   networks: {
     ganache: {
-      url: "http://127.0.0.1:7546", // Ganache RPC URL
-      accounts: ["0x94cdd68182af2930d1d302a9770e637aab2b1c9c80e631dfe187057089896111"], // Private key from .env
+      url: "http://127.0.0.1:7545", // Ganache RPC URL
+      accounts: ["0x93ace4f4f045672ad4bafdc15707f0465c4bc3964588c50379fe0ec22d0e17c7"], // Private key from .env
     },
    
   },

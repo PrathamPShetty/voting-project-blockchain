@@ -20,13 +20,13 @@ function safeJSON(obj) {
 }
 
 // ✅ Ensure Web3 connects to the correct Ganache RPC URL
-const web3 = new Web3(new Web3.providers.HttpProvider("http://127.0.0.1:7546"));
+const web3 = new Web3(new Web3.providers.HttpProvider("http://127.0.0.1:7545"));
 
 // ✅ Correct ABI import (Ensure this path is correct)
 const votingABI = require("./artifacts/contracts/Voting.sol/Voting.json");
 
 // ✅ Ensure the correct contract address is used
-const contractAddress = "0x116984592D3FE2c10cCF10102Bd8eC07ED34075c";
+const contractAddress = "0x48aa37d6f2829c4c5E19dAa21EA89CCB57d2F321";
 const contractABI = votingABI.abi;
 const contract = new web3.eth.Contract(contractABI, contractAddress);
 
@@ -237,7 +237,7 @@ app.get("/getallbatches", async (req, res) => {
         let batchData = await contract.methods.getAllBatches().call();
         // console.log(batches);
         batches =safeJSON(batchData);
-        // console.log(batches);
+        console.log(batches);
         res.json({ success: true, batches });
     } catch (error) {
         res.status(500).json({ success: false, error: error.message });
